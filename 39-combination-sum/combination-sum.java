@@ -1,5 +1,5 @@
 class Solution {
-    public Set<List<Integer>> func(int ind,int sum, List<Integer> list, Set<List<Integer>> ans, int arr[], int target){
+    public List<List<Integer>> func(int ind,int sum, List<Integer> list, List<List<Integer>> ans, int arr[], int target){
             if(sum == target) {
                 ans.add(new ArrayList<>(list));
                 return ans;
@@ -16,8 +16,8 @@ class Solution {
             return ans;
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        Set<List<Integer>> ans = new HashSet<>();
+        List<List<Integer>> ans = new ArrayList<>();
         List<Integer> list = new ArrayList<>();
-        return new ArrayList(func(0,0,list,ans,candidates,target));
+        return func(0,0,list,ans,candidates,target);
     }
 }
